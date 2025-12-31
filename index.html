@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akhil ❤️ Mamatha – Sacred Marriage</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Georgia,serif;
+  background:linear-gradient(135deg,#1b001b,#0b000b);
+  color:#fff;
+  overflow:hidden;
+}
+.page{
+  display:none;
+  min-height:100vh;
+  padding:24px;
+  text-align:center;
+  position:relative;
+}
+.page.active{display:block;animation:fade 1s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+.cross-bg{
+  position:fixed;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:260px;
+  opacity:.06;
+  z-index:0;
+}
+
+.card{
+  max-width:420px;
+  margin:40px auto;
+  padding:26px;
+  border-radius:28px;
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(8px);
+  z-index:2;
+  position:relative;
+}
+
+button{
+  padding:15px 32px;
+  border:none;
+  border-radius:30px;
+  font-size:17px;
+  background:#ffd1e8;
+  color:#4b0033;
+  margin:14px;
+  box-shadow:0 0 18px #ff9ad5;
+}
+
+.quote{
+  font-style:italic;
+  margin:16px 0;
+  color:#ffd1e8;
+}
+
+.flowers{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:1;
+}
+.flower{
+  position:absolute;
+  top:-10%;
+  font-size:26px;
+  animation:fall linear infinite;
+}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+
+.emoji-row{
+  display:flex;
+  justify-content:space-between;
+  font-size:64px;
+}
+
+.heart-wrap{
+  position:relative;
+  margin:20px 0;
+}
+.heart{
+  font-size:120px;
+}
+.heart-text{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-size:22px;
+  font-weight:bold;
+}
+
+.bigheart{
+  position:fixed;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  font-size:160px;
+  display:none;
+  z-index:6;
+}
+
+canvas{
+  background:#fff;
+  border-radius:12px;
+  width:100%;
+  height:140px;
+}
+
+input{
+  padding:10px;
+  border-radius:10px;
+  border:none;
+  width:140px;
+  text-align:center;
+  font-size:18px;
+}
+</style>
+</head>
+
+<body>
+<div class="cross-bg">✝️</div>
+<div class="flowers" id="flowers"></div>
+<div class="bigheart" id="bigheart">❤️</div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+  <div class="card">
+    <h2>✝️ We Are Getting Married</h2>
+    <p class="quote">By the Grace Of The Lord Jesus Christ</p>
+    <h3>Akhil ❤️ Mamatha</h3>
+    <button onclick="go(2)">Begin</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+  <div class="card">
+    <p class="quote">✍️ “I didn’t choose you for a moment, I chose you for a lifetime.”</p>
+    <p class="quote">✍️ “Before God, I give you my name, my heart, and my forever.”</p>
+    <button onclick="go(3)">Continue</button>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+  <div class="card">
+    <p class="quote">✍️ “Where you go, I go. Your life is my home.”</p>
+    <p class="quote">✝️ “What God has joined together, let no one separate.”</p>
+    <button onclick="go(4)">Next</button>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+  <div class="card">
+    <p class="quote">Will you be my wife?</p>
+    <button onclick="yesFlow()">YES – I want to be your wife</button>
+    <button onclick="go(5)">NO – Not now</button>
+  </div>
+</div>
+
+<!-- PAGE 5 NO -->
+<div class="page" id="p5">
+  <div class="card">
+    <p class="quote">This promise needs certainty.</p>
+    <p>Enter password for another chance</p>
+    <input id="retry">
+    <button onclick="retry()">Try</button>
+  </div>
+</div>
+
+<!-- PAGE 6 YES -->
+<div class="page" id="p6">
+  <div class="card">
+    <div class="emoji-row">
+      <div>🤵</div>
+      <div>👰</div>
+    </div>
+    <div class="heart-wrap">
+      <div class="heart">❤️</div>
+      <div class="heart-text">Akhil ❤️ Mamatha</div>
+    </div>
+    <p class="quote">Wishing You a Happy New Year, My Wife ❤️</p>
+    <button onclick="go(7)">Marriage Certificate</button>
+  </div>
+</div>
+
+<!-- PAGE 7 CERT -->
+<div class="page" id="p7">
+  <div class="card">
+    <h2>Marriage Promise Certificate</h2>
+    <p class="quote">✝️ Witness: Lord Jesus Christ</p>
+    <p><b>Husband:</b> Akhil</p>
+    <p><b>Wife Signature:</b></p>
+    <canvas id="sig"></canvas>
+    <button onclick="go(8)">Seal 🔐</button>
+  </div>
+</div>
+
+<!-- PAGE 8 FINAL -->
+<div class="page" id="p8">
+  <div class="card">
+    <p class="quote">✝️ What God has joined together is now sealed.</p>
+  </div>
+</div>
+
+<script>
+function go(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p'+n).classList.add('active');
+}
+
+function yesFlow(){
+  document.getElementById('bigheart').style.display='block';
+  go(6);
+}
+
+function retry(){
+  if(document.getElementById('retry').value==='7'){go(4)}
+  else alert('Wrong password');
+}
+
+let c=document.getElementById('sig'),ctx=c.getContext('2d'),d=false;
+c.onmousedown=()=>d=true;
+c.onmouseup=()=>{d=false;ctx.beginPath()};
+c.onmousemove=e=>{
+  if(!d)return;
+  let r=c.getBoundingClientRect();
+  ctx.lineWidth=2;
+  ctx.lineTo(e.clientX-r.left,e.clientY-r.top);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(e.clientX-r.left,e.clientY-r.top);
+};
+
+const flowers=document.getElementById('flowers');
+const em=['🌸','🌺','🌼','🌹','💐'];
+for(let i=0;i<30;i++){
+  let f=document.createElement('div');
+  f.className='flower';
+  f.innerText=em[Math.floor(Math.random()*em.length)];
+  f.style.left=Math.random()*100+'%';
+  f.style.animationDuration=(6+Math.random()*6)+'s';
+  flowers.appendChild(f);
+}
+</script>
+</body>
+</html>
